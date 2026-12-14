@@ -35,7 +35,8 @@ public sealed class TwilioRestClientUtil : ITwilioRestClientUtil
         _logger = logger;
         _removeHttpClientOnDispose = removeHttpClientOnDispose;
 
-        _restClient = new AsyncSingleton<TwilioRestClient>(CreateClient);
+        _restClient = new AsyncSingleton<TwilioRestClient>(this,
+            static (state, token) => ((TwilioRestClientUtil)state).CreateClient(token));
     }
 
     private async ValueTask<TwilioRestClient> CreateClient(CancellationToken token)
