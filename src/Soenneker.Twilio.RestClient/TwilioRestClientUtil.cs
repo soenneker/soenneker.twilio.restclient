@@ -41,7 +41,8 @@ public sealed class TwilioRestClientUtil : ITwilioRestClientUtil
 
     private async ValueTask<TwilioRestClient> CreateClient(CancellationToken token)
     {
-        _logger.LogDebug("Initializing Twilio REST client...");
+        if (_logger.IsEnabled(LogLevel.Debug))
+            _logger.LogDebug("Initializing Twilio REST client...");
 
         var accountSid = _configuration.GetStringStrict("Twilio:AccountSid");
         var authToken = _configuration.GetStringStrict("Twilio:AuthToken");
