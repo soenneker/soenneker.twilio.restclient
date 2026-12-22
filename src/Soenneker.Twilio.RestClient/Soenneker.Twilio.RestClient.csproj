@@ -47,7 +47,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.926" />
-        <PackageReference Include="Soenneker.Utils.HttpClientCache" Version="11.0.2222" />
+        <PackageReference Include="Soenneker.Utils.HttpClientCache" Version="11.0.2225" />
         <PackageReference Include="Twilio" Version="8.3.1" />
     </ItemGroup>
 </Project>
